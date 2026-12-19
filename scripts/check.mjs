@@ -43,10 +43,15 @@ try {
   };
   await goto("/");
   const showcase = p.getByRole("region", { name: "معرفی خودروها" });
-  await showcase.getByText(/منطقه آزاد اردبیل/).waitFor();
+  await showcase
+    .getByText(/منطقه آزاد اردبیل/)
+    .filter({ visible: true })
+    .waitFor();
   assert.equal(await showcase.locator('[aria-haspopup="dialog"]').count(), 0);
   await showcase.getByRole("button", { name: "Mitsubishi Outlander" }).click();
-  await showcase.getByText(/خودروهای مناطق آزاد/).waitFor();
+  await showcase
+    .getByText(/مقایسهٔ تیپ‌ها و شرایط خرید در مناطق آزاد/)
+    .waitFor();
   assert.equal(
     await p
       .getByRole("link", { name: "درخواست بازدید", exact: true })
@@ -338,7 +343,18 @@ try {
     }
   }
   await touch.goto(url, { waitUntil: "networkidle" });
-  await swipe(310, 500, -220, 2);
+  const shots = touch.locator("main section").first().locator("picture img");
+  assert.ok(
+    await shots.evaluateAll(
+      (images) =>
+        images.length === 6 &&
+        images.every(
+          (img) =>
+            img.currentSrc.endsWith("-mobile.webp") && img.naturalWidth > 0,
+        ),
+    ),
+  );
+  await swipe(310, 280, -220, 2);
   await touch.locator(".slide1").waitFor();
   await swipe(285, 510, -95, -310);
   await touch.waitForFunction(() => window.scrollY > 0);

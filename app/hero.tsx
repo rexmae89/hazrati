@@ -19,12 +19,14 @@ type Slide = {
   name: string;
   title: string;
   description: string;
+  summary: string;
   facts: string[][];
 };
 const slides: Slide[] = [
   {
     id: "land-cruiser",
     photo: "landscape",
+    summary: "استعلام هزینهٔ تحویل و شرایط پلاک منطقه آزاد اردبیل",
     name: "Toyota Land Cruiser",
     title: "تویوتا لندکروزر",
     description:
@@ -38,6 +40,7 @@ const slides: Slide[] = [
   {
     id: "fh-aero",
     photo: "volvo",
+    summary: "مشاورهٔ خرید کشنده متناسب با بار و مسیر ناوگان",
     name: "Volvo FH Aero",
     title: "ولوو اف‌اچ آئرو",
     description:
@@ -51,6 +54,7 @@ const slides: Slide[] = [
   {
     id: "outlander",
     photo: "mitsu",
+    summary: "مقایسهٔ تیپ‌ها و شرایط خرید در مناطق آزاد",
     name: "Mitsubishi Outlander",
     title: "میتسوبیشی اوتلندر",
     description:
@@ -62,6 +66,7 @@ const slides: Slide[] = [
     ],
   },
 ];
+const mobileSrc = (s: Slide) => "/images/" + s.id + "-mobile.webp";
 const src = (s: Slide) => "/images/" + s.photo + ".webp";
 export function Hero({ activeIds }: { activeIds: string[] }) {
   const available = slides.filter((s) => activeIds.includes(s.id));
@@ -116,13 +121,17 @@ export function Hero({ activeIds }: { activeIds: string[] }) {
               key={s.id}
               className={styles.frame}
               data-active={i === n}
+              data-model={s.id}
               aria-hidden={i !== n}
             >
-              <img
-                alt={s.name}
-                src={src(s)}
-                fetchPriority={i === 0 ? "high" : "low"}
-              />
+              <picture>
+                <source media="(max-width: 800px)" srcSet={mobileSrc(s)} />
+                <img
+                  alt={s.name}
+                  src={src(s)}
+                  fetchPriority={i === 0 ? "high" : "low"}
+                />
+              </picture>
             </div>
           ))}
         </div>
@@ -130,10 +139,14 @@ export function Hero({ activeIds }: { activeIds: string[] }) {
           <div className={styles.copy} aria-live="polite">
             <div key={slide.id} className={styles.story}>
               <small lang="en" dir="ltr">
-                HAZRATI GROUP
+                <span className={styles.desktopOnly}>HAZRATI GROUP</span>
+                <span className={styles.mobileOnly}>{slide.name}</span>
               </small>
               <h1>{slide.title}</h1>
-              <p>{slide.description}</p>
+              <p>
+                <span className={styles.desktopOnly}>{slide.description}</span>
+                <span className={styles.mobileOnly}>{slide.summary}</span>
+              </p>
               <dl>
                 {slide.facts.map(([key, value]) => (
                   <div key={key}>
@@ -168,7 +181,10 @@ export function Hero({ activeIds }: { activeIds: string[] }) {
                   aria-pressed={slide === s}
                   onClick={() => setSelected(s.id)}
                 >
-                  <img src={src(s)} alt="" />
+                  <picture>
+                    <source media="(max-width: 800px)" srcSet={mobileSrc(s)} />
+                    <img src={src(s)} alt="" />
+                  </picture>
                 </button>
               ))}
               <button aria-label="تصویر بعدی" onClick={() => move(1)}>
