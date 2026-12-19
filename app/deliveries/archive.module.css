@@ -1,0 +1,346 @@
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 4vw;
+}
+.summary > div:first-child {
+  padding-top: 6px;
+}
+.summary h2 {
+  max-width: 12ch;
+  font-size: clamp(28px, 2.55vw, 42px);
+}
+.summary p,
+.intro p {
+  margin: 14px 0 24px;
+  font-size: 15px;
+}
+.intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3vw;
+}
+.intro p {
+  max-width: 55ch;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 22px;
+}
+.compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.post {
+  display: block;
+  text-align: right;
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+.poster,
+.placeholder {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px;
+  aspect-ratio: 3/4;
+  background: #151619;
+}
+.poster > img,
+.placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+.placeholder {
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  padding: 15% 5%;
+  font-size: 14px;
+  background: linear-gradient(145deg, #394550, #101114 75%);
+}
+.placeholder img {
+  filter: invert(1);
+  width: 50%;
+}
+.placeholder svg {
+  border: 1px solid #ffffff88;
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  padding: 17px;
+}
+.caption,
+.filters,
+.viewerBar,
+.model {
+  display: flex;
+  align-items: center;
+}
+.caption {
+  margin-top: 16px;
+  justify-content: space-between;
+  font-size: 19px;
+  font-weight: 720;
+  gap: 6px;
+}
+.note {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 3px;
+  line-height: 1.9;
+}
+.filters {
+  gap: 24px;
+  border-bottom: 1px solid var(--edge);
+  margin: 14px 0 30px;
+}
+.filters button {
+  color: var(--muted);
+  min-height: 50px;
+  border-bottom: 2px solid transparent;
+}
+.filters button[aria-pressed="true"] {
+  border-color: var(--ink);
+  font-weight: 700;
+  color: var(--ink);
+}
+.filters span {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+.viewer {
+  padding: 0;
+  border: none;
+  background: #17191c;
+  color: white;
+  border-radius: 12px;
+  width: min(90vw, 852px);
+  max-width: 100%;
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+}
+.viewer::backdrop {
+  background: #08090bea;
+}
+.viewerBar {
+  padding: 8px 18px;
+  gap: 6px;
+  border-bottom: 1px solid #ffffff24;
+}
+.viewerBar bdi {
+  padding-inline: 10px;
+  font-size: 14px;
+}
+.viewerBar button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.viewerBar button:hover {
+  background: #ffffff16;
+  border-radius: 50%;
+}
+.viewerBar button:last-child {
+  margin-inline-start: auto;
+}
+.content {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+}
+.media {
+  width: 100%;
+  height: min(73dvh, 670px);
+  background: #101113;
+}
+.media button,
+.media iframe,
+.media > img,
+.media button > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+.media iframe {
+  background: white;
+}
+.copy {
+  padding: 24px clamp(23px, 3vw, 48px);
+  overflow-wrap: anywhere;
+}
+.copy p {
+  font-size: 15px;
+  color: #d4d8de;
+  margin: 10px 0 25px;
+}
+.copy .notice {
+  color: #b4bdc8;
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+.copy a {
+  margin-top: 18px;
+  min-height: 40px;
+}
+.copy a:hover {
+  color: var(--silver);
+}
+.model {
+  border-top: 1px solid #ffffff26;
+  justify-content: space-between;
+  padding-top: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster > img,
+  .caption svg {
+    transition: transform 0.38s;
+  }
+  .post:hover .poster > img {
+    transform: scale(1.035);
+  }
+  .post:hover .caption svg {
+    transform: translate(-3px, -3px);
+  }
+}
+@media (max-width: 1050px) {
+  .summary {
+    display: block;
+  }
+  .summary > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .summary p {
+    display: none;
+  }
+  .summary h2 {
+    max-width: none;
+    font-size: 25px;
+  }
+  .grid:not(.compact) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .intro {
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  .summary h2 {
+    font-size: 21px;
+  }
+  .summary > div:first-child {
+    gap: 4px;
+  }
+  .summary a {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .grid:not(.compact) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+  .compact {
+    display: flex;
+    align-items: start;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding: 4px 5vw 16px;
+    scroll-padding-inline: 5vw;
+    margin-inline: -5vw;
+  }
+  .compact button {
+    width: min(61vw, 255px);
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .caption {
+    font-size: 16px;
+    margin-top: 10px;
+    line-height: 1.65;
+  }
+  .caption svg {
+    width: 16px;
+  }
+  .note {
+    font-size: 13px;
+  }
+  .filters {
+    font-size: 14px;
+    gap: 15px;
+  }
+  .filters span {
+    font-size: 12px;
+  }
+  .content {
+    display: block;
+  }
+  .viewer {
+    width: min(100%, 480px);
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .viewerBar {
+    position: sticky;
+    top: 0;
+    background: #17191c;
+    z-index: 1;
+    padding: 3px 10px;
+  }
+  .media {
+    height: min(53dvh, 590px);
+  }
+  .media .placeholder {
+    padding: 10%;
+  }
+  .copy {
+    padding: 15px 20px 24px;
+  }
+  .copy h2 {
+    font-size: 20px;
+  }
+  .copy p {
+    font-size: 14px;
+    margin: 4px 0 10px;
+  }
+  .copy a,
+  .copy button {
+    display: inline-flex;
+    font-size: 13px;
+    gap: 5px;
+    margin: 4px 0 0;
+  }
+  .copy button {
+    min-height: 44px;
+    padding: 10px 12px;
+    margin-left: 10px;
+  }
+  .copy .model {
+    display: flex;
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+}
+
+.poster > img {
+  filter: grayscale(1);
+  object-position: center 50%;
+}
+.media {
+  touch-action: pan-y pinch-zoom;
+}

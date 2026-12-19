@@ -1,0 +1,12 @@
+node_modules
+.next
+.env*
+var/
+*.tsbuildinfo
+next-env.d.ts
+
+*.sqlite
+*.sqlite-*
+*.log
+*.pem
+*.key

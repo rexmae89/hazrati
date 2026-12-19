@@ -1,0 +1,110 @@
+.inquiry {
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  gap: 5vw;
+}
+.inquiry h1 {
+  margin-bottom: 10px;
+}
+.phone {
+  margin-top: 14px;
+}
+.preview {
+  margin-top: 30px;
+}
+.preview figure {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 650;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.preview figure + figure {
+  border-top: 1px solid var(--edge);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.preview img {
+  width: 34%;
+  object-fit: cover;
+  aspect-ratio: 1.9;
+  border-radius: 8px;
+}
+.preview figure:only-child {
+  display: block;
+}
+.preview figure:only-child img {
+  width: 100%;
+  aspect-ratio: 2.1;
+  margin-bottom: 12px;
+}
+.success {
+  max-width: 670px;
+  min-height: 50vh;
+}
+.success > svg {
+  width: 40px;
+  height: 40px;
+  color: var(--steel);
+  margin-bottom: 18px;
+}
+.success p {
+  margin: 12px 0 24px;
+}
+.success b {
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+.success :global(.row) {
+  gap: 24px;
+}
+.inquiry select {
+  min-width: 0;
+}
+@media (max-width: 940px) {
+  .inquiry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 680px;
+  }
+  .inquiry article {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .inquiry h1 {
+    margin: 0;
+    font-size: 23px;
+  }
+  .inquiry article p {
+    order: 1;
+    font-size: 14px;
+  }
+  .phone {
+    margin: 0;
+  }
+  .phone a {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .preview {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .inquiry form {
+    padding: 18px;
+    gap: 12px;
+  }
+  .inquiry form > button {
+    width: 100%;
+  }
+  .inquiry :global(.pair) {
+    gap: 12px;
+  }
+}

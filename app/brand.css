@@ -1,0 +1,228 @@
+/* Type, photography and motion shared by the public pages */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+h1,
+h2 {
+  letter-spacing: -0.02em;
+}
+p {
+  text-wrap: pretty;
+}
+small[dir="ltr"],
+.heroModel span {
+  font:
+    500 12px/1.5 Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.135em;
+}
+.heroModel {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  position: absolute;
+  bottom: 5%;
+  right: 0;
+  min-height: 44px;
+  color: #f8f9fa;
+}
+.heroModel svg {
+  transition: transform 0.28s;
+}
+.heroModel:hover svg {
+  transform: translate(-3px, -3px);
+}
+.heroModel span {
+  font-size: clamp(11px, 0.88vw, 15px);
+}
+.controls {
+  font-variant-numeric: tabular-nums;
+}
+.controls span {
+  text-shadow: 0 1px 3px #000;
+}
+.findModel,
+.findModel a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.findModel {
+  margin-top: 32px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.findModel a {
+  font-weight: 680;
+  min-height: 44px;
+  color: var(--ink);
+}
+.findModel a:hover {
+  color: var(--steel);
+}
+.catalog:has(.findModel) {
+  padding-bottom: clamp(34px, 3vw, 54px);
+}
+.catalog .model .cardMain:focus-visible {
+  outline-offset: -4px;
+}
+.card .cartext h3 {
+  font-weight: 770;
+}
+@media (max-width: 940px) {
+  .heroModel {
+    min-height: 38px;
+    bottom: 4%;
+  }
+  .findModel {
+    margin-top: 22px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .hero:has(.heroModel) .controls {
+    left: 0;
+    transform: none;
+    gap: 8px;
+    bottom: 12px;
+  }
+  .hero:has(.heroModel) .controls span,
+  .hero:has(.heroModel) .track {
+    display: none;
+  }
+  .heroModel {
+    bottom: 12px;
+    min-height: 40px;
+    gap: 7px;
+  }
+  .heroModel span {
+    font-size: 11px;
+    letter-spacing: 0.085em;
+  }
+  .hero .inner {
+    padding-bottom: calc(70vw + 90px);
+  }
+  .hero .backdrop {
+    bottom: 30px;
+  }
+  .hero:after {
+    bottom: 29px;
+  }
+  .hero .row .btn {
+    min-height: 48px;
+  }
+  .findModel {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 25px;
+  }
+  .card .cartext h3 {
+    font-size: 20px;
+  }
+  .tabs button {
+    min-height: 41px;
+  }
+  .tabs svg {
+    display: block;
+  }
+}
+@media (min-width: 701px) and (max-width: 940px) {
+  .catalog:not(.full) .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .catalog:not(.full) .cartext h3 {
+    font-size: 17px;
+  }
+  .catalog:not(.full) .cartext small {
+    font-size: 10px;
+  }
+  .catalog:not(.full) .model .tags .choose {
+    width: 100%;
+    border-top: 1px solid var(--edge);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes resolve-photo {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1,
+  .modelIntro h1,
+  .catalog .model,
+  .journey details[open] p,
+  .questions details[open] p {
+    animation: lift 0.32s ease-out;
+  }
+  .slide1 .backdrop,
+  .slide2 .backdrop,
+  .gallery img,
+  .photoSet dialog[open] img {
+    animation: resolve-photo 0.35s ease-out;
+  }
+  .more svg,
+  .btn svg,
+  .findModel svg {
+    transition: transform 0.25s ease;
+  }
+  .more:hover svg.lucide-arrow-left,
+  .btn:hover svg.lucide-arrow-left,
+  .findModel a:hover svg {
+    transform: translateX(-4px);
+  }
+  @supports (animation-timeline: view()) {
+    .journey article,
+    .questions > div,
+    .storyBody,
+    .archiveGrid {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0 entry 24%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .card:hover img {
+    transform: none;
+  }
+}
+.hero,
+.zoom,
+.photoSet dialog > img {
+  touch-action: pan-y pinch-zoom;
+}
